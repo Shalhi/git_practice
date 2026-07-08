@@ -8,16 +8,16 @@ import os
 import yaml
 from pathlib import Path
 
-def ensure_output_directory():
-    """Create output directory if it doesn't exist"""
-    # Define the output directory path
-    output_dir = Path("output")
+def ensure_configs_directory():
+    """Create configs directory if it doesn't exist"""
+    # Define the configs directory path
+    configs_dir = Path("configs")
     # Create directory if it doesn't exist (no error if it does)
-    output_dir.mkdir(exist_ok=True)
+    configs_dir.mkdir(exist_ok=True)
     # Confirm directory is ready
-    print(f"✓ Output directory ensured: {output_dir}")
+    print(f"✓ Configs directory ensured: {configs_dir}")
     # Return the Path object for use elsewhere
-    return output_dir
+    return configs_dir
 
 def load_inventory(inventory_file="inventory.yml"):
     """
@@ -78,16 +78,16 @@ def generate_vlan_configurations(device_name, vlans_range=(5, 10)):
     configs.append("end")
     # Save configuration to startup
     configs.append("write memory")
-    # Empty line for readability in output file
+    # Empty line for readability in configs file
     configs.append("")
     
     # Return the complete list of configuration commands
     return configs
 
-def save_configuration(device_name, configurations, output_dir):
+def save_configuration(device_name, configurations, configs_dir):
     """Save configurations to file"""
     # Create filename using device name (e.g., core_switch_01_vlan_config.txt)
-    filename = output_dir / f"{device_name}_vlan_config.txt"
+    filename = configs_dir / f"{device_name}_vlan_config.txt"
     
     # Write all configuration commands to the file, joined by newlines
     with open(filename, 'w') as file:
@@ -113,8 +113,8 @@ def main():
     print("VLAN Configuration Generator")
     print("Loading inventory...")
     
-    # Ensure output directory exists before we try to save files
-    output_dir = ensure_output_directory()
+    # Ensure configs directory exists before we try to save files
+    configs_dir = ensure_configs_directory()
     
     # Load devices from inventory file
     devices = load_inventory()
@@ -143,12 +143,12 @@ def main():
         print_configurations(device_name, configurations)
         
         # Save configurations to file for later use
-        saved_file = save_configuration(device_name, configurations, output_dir)
+        saved_file = save_configuration(device_name, configurations, configs_dir)
         print(f"Configuration saved to: {saved_file}")
     
     # Final summary
     print(f"\nVLAN configuration generation completed!")
-    print(f"All files saved in: {output_dir}")
+    print(f"All files saved in: {configs_dir}")
 
 # This condition means: "Only run main() if this script is executed directly"
 # (not if it's imported as a module in another script)
