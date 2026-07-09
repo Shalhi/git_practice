@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-branch b
+branc a
 Reads devices from inventory file and generates VLAN configs
 Test fa-time
 """
